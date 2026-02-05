@@ -1,0 +1,1 @@
+// DELETE /api/comments/[id]          (author/mod/admin)
