@@ -80,14 +80,10 @@ enum WallRole {
   MEMBER
 }
 
-enum WallVisibility {
-  PUBLIC       // anyone can read
-  PRIVATE      // only members can read
-}
-
-enum WallType {
-  COMMUNITY    // normal wall
-  PERSONAL     // wall belongs to a user (their profile wall)
+enum WallKind {
+  PUBLIC      // open board, anyone can read (and maybe post)
+  COMMUNITY   // group-based, members, mods, owners
+  PERSONAL    // belongs to a user
 }
 
 enum WallJoinPolicy {
@@ -102,11 +98,9 @@ model Wall {
   name        String
   description String?
 
-  type        WallType       @default(COMMUNITY)
-  visibility  WallVisibility @default(PUBLIC)
-  joinPolicy  WallJoinPolicy @default(OPEN)
+  kind        WallKind @default(PUBLIC)
 
-  // If this is a PERSONAL wall, this points to the user it belongs to
+  // Only used if kind = PERSONAL
   personalOwnerId String?
   personalOwner   UserProfile? @relation(fields: [personalOwnerId], references: [id], onDelete: Cascade)
 
@@ -116,10 +110,10 @@ model Wall {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  @@index([type])
-  @@index([visibility])
+  @@index([kind])
   @@index([personalOwnerId])
 }
+
 
 
 
@@ -180,11 +174,16 @@ model Comment {
   parent      Comment?  @relation("CommentThread", fields: [parentId], references: [id])
   replies     Comment[] @relation("CommentThread")
 
+  isDeleted   Boolean  @default(false)
+  deletedAt   DateTime?
+
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   @@index([postId, createdAt])
+  @@index([parentId, createdAt])
 }
+
 
 model Like {
   id        String   @id @default(cuid())

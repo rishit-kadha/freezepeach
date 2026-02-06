@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma"
 import { requireAuth } from "@/lib/auth"
 import { WallRole } from "@/generated/prisma/client"
 
-// GET    /api/walls        (public)
+// GET    /api/walls        (public) // list all walls with basic info + counts
 // POST   /api/walls        (requireAuth)
 
 export async function GET(req: NextRequest) {
