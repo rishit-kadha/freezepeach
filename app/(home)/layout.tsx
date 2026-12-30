@@ -24,7 +24,11 @@ const roadRage = Road_Rage({
 
 export const metadata: Metadata = {
   title: "FreezePeach",
-  description: "An Online Platform to Share Your Thoughts Freely. Confess be loud and share your opinions anonymously.",
+  description: "Discontinued prototype for the former FreezePeach social network. This archive does not power the current service at https://www.freezepeach.in/.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function Layout({

@@ -11,7 +11,7 @@ const LogIn = () => {
     <section className="w-full min-h-screen flex flex-col p-4 space-y-8 items-center">
       <div className="flex flex-col items-center justify-center">
         <p className="text-roboto mt-2 text-gray-400">
-          Your platform to share thoughts freely and anonymously.
+          Discontinued prototype for the former FreezePeach social network. This archive does not power the current service at https://www.freezepeach.in/.
         </p>
       </div>
 
